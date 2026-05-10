@@ -1,0 +1,108 @@
+---
+title: "Conversations: Loop's primary unit of support work"
+description: "A conversation is the central unit of work in Loop. Learn how conversations are structured, their lifecycle, and what fields you interact with every day."
+---
+
+Every piece of customer communication in Loop lives inside a conversation. Whether a customer sends you an email, starts a web chat, or reaches you through Slack, Loop creates one conversation object that holds the full thread, all internal notes, a complete audit timeline, and the metadata your team needs to prioritize and act. Understanding conversations is the foundation for everything else you do in Loop.
+
+## What a conversation contains
+
+A conversation is more than a thread of messages. It also holds:
+
+- **Messages** — the public back-and-forth between your team and the customer. Messages are visible to the customer and can carry attachments.
+- **Notes** — internal commentary visible only to your team. Use notes to share context, ask colleagues questions, or document decisions. Notes support @mentions and attachments.
+- **Attachments** — files attached to either messages or notes, stored and accessible throughout the conversation's lifetime.
+- **Event timeline** — an append-only log of every action taken on the conversation, so you always know what happened and who did it.
+
+<Note>
+  Notes are never visible to the customer. They appear inline in the thread view alongside messages so your team has full context without leaving the conversation.
+</Note>
+
+For a walkthrough of replying, adding notes, and reading the thread, see [Threads and notes](using/threads-notes).
+
+## Conversation lifecycle
+
+Every conversation moves through three statuses. You can change a conversation's status at any time, and the change is recorded in the event timeline.
+
+| Status | What it means |
+|--------|--------------|
+| **Open** | Active and requiring attention. Open conversations appear in the queue. |
+| **Pending** | Waiting on something — typically a customer reply or an external dependency. Pending conversations stay in the queue but signal that no immediate action is needed from your team. |
+| **Closed** | Resolved. Closed conversations leave the active queue. You can reopen a closed conversation at any time if a customer follows up. |
+
+<Tip>
+  Use **Pending** rather than leaving a conversation open when you're waiting for a customer to respond. It keeps your queue honest and makes it easier to spot conversations that actually need attention.
+</Tip>
+
+## The waitingOn field
+
+Beyond status, every conversation tracks *who* it is waiting on. This field gives your team a clearer picture of accountability without requiring custom tags or workarounds.
+
+| Value | Meaning |
+|-------|---------|
+| **Customer** | You've replied and are waiting for the customer to respond. |
+| **Internal** | Your team is blocked — on an engineering fix, a decision, or an internal dependency. |
+| **Third party** | You're waiting on an external vendor, partner, or upstream service. |
+| **None** | No explicit waiting state. |
+
+## Priority
+
+You can set a priority on any conversation to signal urgency to your team. Priority appears in the queue alongside each conversation row.
+
+<AccordionGroup>
+  <Accordion title="Urgent">
+    Requires immediate attention. Displayed in red in the queue.
+  </Accordion>
+  <Accordion title="High">
+    Important, address soon. Also displayed in red.
+  </Accordion>
+  <Accordion title="Normal">
+    Default priority. No visual emphasis.
+  </Accordion>
+  <Accordion title="Low">
+    Can wait. Displayed in green to distinguish from the default.
+  </Accordion>
+</AccordionGroup>
+
+## Key conversation fields
+
+Beyond status, priority, and waitingOn, each conversation carries the following fields you interact with regularly:
+
+| Field | What it does |
+|-------|-------------|
+| **Subject** | The conversation title. Shown in the queue row and the thread header. |
+| **Assigned user** | The teammate responsible for this conversation. |
+| **Assigned team** | The team responsible, when no individual is assigned or when routing to a group. |
+| **Snoozed until** | A future timestamp. Snoozed conversations disappear from the queue and reappear automatically when the snooze expires. |
+| **Tags** | Free-form labels for categorization, filtering, and reporting. |
+| **Unread count** | The number of inbound messages your team hasn't read yet. Shown as a badge in the queue. |
+| **Latest preview** | A short excerpt of the most recent message, shown in the queue row. |
+
+## The event timeline
+
+Every action on a conversation produces an event. These events are recorded in order and form an immutable audit trail. You'll see them rendered as activity entries in the thread view between messages and notes.
+
+Events include:
+
+- `conversation.assigned` — a user or team was assigned or reassigned
+- `conversation.status_changed` — the conversation moved between open, pending, and closed
+- `conversation.snoozed` — a snooze was set or cleared
+- `conversation.tag_added` / `conversation.tag_removed` — a tag was applied or removed
+- `message.sent` / `message.received` — an outbound reply was sent or an inbound message arrived
+- `note.added` — an internal note was posted
+- `escalation.started` — a Slack escalation thread was opened
+
+<Info>
+  The event timeline is append-only. Events are never edited or deleted, which means you always have a reliable record of what happened and in what order.
+</Info>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Threads and notes" icon="messages" href="using/threads-notes">
+    How to reply to customers, add internal notes, and navigate the thread view.
+  </Card>
+  <Card title="The queue" icon="inbox" href="concepts/queue">
+    How conversations surface in the shared queue and how to work through them efficiently.
+  </Card>
+</CardGroup>

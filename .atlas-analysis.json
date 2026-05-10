@@ -1,0 +1,96 @@
+{
+  "projectType": "saas",
+  "projectName": "Loop",
+  "projectDescription": "A queue-native customer support platform for technical B2B teams, built around fast conversation handling across email, web chat, and Slack.",
+  "theme": "luma",
+  "primaryColor": "#3b82f6",
+  "lightColor": "#eff6ff",
+  "darkColor": "#1e3a5f",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "workspace-setup"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/conversations",
+              "concepts/queue",
+              "concepts/channels",
+              "concepts/contacts-accounts"
+            ]
+          },
+          {
+            "group": "Channels",
+            "pages": [
+              "channels/email",
+              "channels/web-chat",
+              "channels/slack"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "pages": [
+              "workspace/members-teams",
+              "workspace/accounts",
+              "workspace/files"
+            ]
+          },
+          {
+            "group": "Using Loop",
+            "pages": [
+              "using/queue-workflow",
+              "using/threads-notes",
+              "using/assignments-snooze",
+              "using/realtime-collaboration"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/faq",
+              "help/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Shared conversation queue with real-time sync across operators",
+    "Omnichannel support: Email, Web Chat, and Slack",
+    "Keyboard-first queue handling for high-throughput teams",
+    "Thread view with public replies and internal notes",
+    "Conversation assignment, snooze, and priority management",
+    "Customer timeline showing full cross-conversation history",
+    "Slack escalation threads for internal team collaboration",
+    "Workspace settings control plane for members, teams, and channels",
+    "Web chat embeddable widget with branding customization",
+    "Attachment uploads with secure download and preview"
+  ],
+  "publicApiSurface": [
+    "POST /graphql — main GraphQL API for queries and mutations",
+    "GET/POST /widget.js — embeddable web chat widget loader",
+    "POST /webhooks/postmark — Postmark email delivery/bounce webhook",
+    "POST /webhooks/slack — Slack event webhook",
+    "POST /webhooks/clerk — Clerk auth webhook",
+    "GET /auth/slack/callback — Slack OAuth install callback",
+    "GET /ws — WebSocket endpoint for real-time fanout",
+    "GET/POST /attachments — attachment upload/download routes",
+    "mutation assignConversation — assign conversation to user/team",
+    "mutation changeConversationStatus — open/pending/close a conversation",
+    "mutation snoozeConversation — snooze with wake-up time",
+    "mutation sendMessage — send a reply to customer",
+    "mutation addInternalNote — add an internal note with @mentions",
+    "mutation startSlackEscalation — escalate conversation to Slack",
+    "window.LoopWidget.identify() — identify authenticated users in web chat widget"
+  ]
+}

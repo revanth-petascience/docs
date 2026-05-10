@@ -1,0 +1,87 @@
+---
+title: "Add the Loop web chat widget to your website or app"
+description: "Embed the Loop chat widget on your site to capture customer conversations alongside your email queue — no separate inbox required."
+---
+
+The Loop web chat widget is a lightweight JavaScript snippet you add to your site's HTML. Once installed, it opens a chat panel for your visitors and routes conversations into the same queue your team already uses for email. You control where the widget loads, how it looks, and whether it identifies authenticated users automatically.
+
+## Configure and install the widget
+
+<Steps>
+  <Step title="Open the web chat settings page">
+    Go to **Settings → Channels → Web chat**. If you have no web chat connection yet, create one before configuring it.
+  </Step>
+
+  <Step title="Set your branding and messaging">
+    Configure how the widget appears to visitors:
+
+    - **Display name** — the internal label for this connection inside Loop.
+    - **Launcher label** — the text shown on the chat button (default: "Chat with support").
+    - **Theme color** — the primary accent color for the widget, as a hex value (default: `#3b82f6`).
+    - **Welcome title** — the heading shown when the widget opens (default: "Start a conversation").
+    - **Welcome message** — the subtitle shown below the welcome title.
+    - **Reply placeholder** — the hint text shown inside the message input (default: "Write a message").
+  </Step>
+
+  <Step title="Set allowed origins or domains">
+    Control which pages and domains are permitted to load the widget.
+
+    - **Allowed origins** — full URLs, one per line (for example, `https://yoursite.com`). Use this for precise page-level control.
+    - **Allowed domains** — domain names only, one per line (for example, `yoursite.com`). Use this to allow all pages on a domain.
+
+    <Note>
+      The widget will only load on origins and domains you explicitly list here. If a visitor opens your site from an unlisted origin, the widget will not appear. Add your staging and production URLs separately if you use both.
+    </Note>
+  </Step>
+
+  <Step title="Copy and install the widget snippet">
+    Loop generates an install snippet tied to your connection's unique widget key. Copy it from the settings page and paste it into your site's HTML before the closing `</body>` tag.
+
+    <CodeGroup>
+
+    ```html Install snippet
+    <script
+      async
+      src="https://<your-loop-origin>/widget.js"
+      data-loop-key="<widgetKey>"
+    ></script>
+    ```
+
+    </CodeGroup>
+
+    Replace `<your-loop-origin>` and `<widgetKey>` with the values shown in **Settings → Channels → Web chat**. The actual snippet on the settings page already contains your values — you can copy it directly without editing.
+  </Step>
+
+  <Step title="Identify authenticated users (optional)">
+    If your site has a logged-in user session, you can pass the current user's identity to the widget. Loop will attach the conversation to a matching contact record, so your team sees the customer's history without asking them to re-identify themselves.
+
+    Add the identify snippet after the install snippet, where `window.currentUser` reflects your own session variable:
+
+    <CodeGroup>
+
+    ```html Identify snippet
+    <script>
+      window.LoopWidget?.identify({
+        name: window.currentUser.name,
+        email: window.currentUser.email,
+        externalId: window.currentUser.id
+      });
+    </script>
+    ```
+
+    </CodeGroup>
+
+    <Tip>
+      The `?.` optional chaining operator means the identify call is safely skipped if the widget has not yet loaded or if the user is not logged in. Replace the `window.currentUser.*` references with whatever properties your session exposes.
+    </Tip>
+  </Step>
+</Steps>
+
+## Anonymous vs. identified visitors
+
+The widget works for both anonymous visitors and authenticated users.
+
+- **Anonymous visitors** — the widget opens without any pre-filled identity. Your team will see the conversation without a linked contact until the visitor provides their details.
+- **Identified users** — when you call `window.LoopWidget?.identify()`, Loop links the conversation to the matching contact in your workspace. If no contact exists yet, Loop creates one using the provided name, email, and external ID.
+
+Conversations from web chat land in the same queue as email. There is no separate inbox or tab to monitor.

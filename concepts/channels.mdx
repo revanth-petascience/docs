@@ -1,0 +1,103 @@
+---
+title: "Loop channels: email, web chat, and Slack explained"
+description: "Loop is omnichannel by design. Email, web chat, and Slack route into the same shared queue. Learn how channel connections work and what each channel supports."
+---
+
+In Loop, a *channel* is the medium through which a customer reaches your team. Email, web chat, and Slack are all first-class channels — each one creates conversations that land in the same shared queue, with the same status, priority, assignment, and snooze behavior. Your team works one queue regardless of where a message originated.
+
+## Channel connections
+
+A *channel connection* is a configured, active instance of a channel. For example, your `support@company.com` inbox is one email channel connection. A second inbox — say, `billing@company.com` — would be a separate channel connection. Each channel connection has a display name, a state (active, paused, or error), and the credentials and configuration needed to send and receive messages.
+
+You can have multiple channel connections of the same type. Each one routes conversations into the queue independently, and each conversation records which channel connection it came from so you always know the source.
+
+## Available channels
+
+<CardGroup cols={2}>
+  <Card title="Email" icon="envelope" href="channels/email">
+    Full inbound and outbound email support. Configure your sender domain, verify your identity, and start routing replies through Loop.
+  </Card>
+  <Card title="Web chat" icon="comment-dots" href="channels/web-chat">
+    An embeddable widget for your website or app. Visitors start conversations that land directly in your queue.
+  </Card>
+  <Card title="Slack" icon="slack" href="channels/slack">
+    Internal escalation threads and optional customer-facing shared Slack channels. Route Slack messages into the same queue as everything else.
+  </Card>
+  <Card title="Voice, SMS, WhatsApp" icon="phone">
+    Planned channels. Configuration shells are available in settings, but full provider integration is coming in a future release.
+  </Card>
+</CardGroup>
+
+## Channel details
+
+<Tabs>
+  <Tab title="Email">
+    Email is the first fully operational channel in Loop. When you connect an email channel, you configure:
+
+    - **Outbound sender** — the address your replies come from, including the sender name and domain. Loop handles DKIM and SPF verification to keep your deliverability clean.
+    - **Inbound reply routing** — Loop manages a reply-to address that threads incoming replies back to the right conversation automatically. You don't need to maintain a separate inbox or set up mail forwarding rules by hand.
+
+    Every inbound email creates a new conversation (or appends to an existing thread if the customer replies to an earlier message). Attachments are carried through and stored on the conversation.
+
+    <Info>
+      Before you can send outbound email, you need to verify your sender domain. See [Email setup](channels/email) for the full walkthrough.
+    </Info>
+  </Tab>
+  <Tab title="Web chat">
+    The web chat channel provides an embeddable widget you add to your website or web application. When a visitor starts a chat session, Loop creates a conversation in your queue — indistinguishable from any other conversation in terms of how your team handles it.
+
+    Web chat conversations support:
+
+    - Real-time messaging between your team and the visitor
+    - Attachments in both directions
+    - Contact identification, so returning customers are linked to their existing contact record
+
+    See [Web chat setup](channels/web-chat) for embed instructions and configuration options.
+  </Tab>
+  <Tab title="Slack">
+    Slack has two distinct modes in Loop:
+
+    **Internal escalation** — Any conversation can be escalated to an internal Slack channel. Loop opens a thread in the channel you choose, and replies from Slack teammates are recorded as notes on the conversation. This is useful for pulling in engineering or other teams without giving them access to the Loop interface.
+
+    **Customer-facing shared channels** — If your customers are on Slack, you can link a Slack shared channel to an account in Loop. Messages in that channel create conversations in the queue, and your team can reply from Loop. The account's Slack channel is configured through the account record and the Slack channel connection settings.
+
+    Slack intake modes for customer channels:
+
+    | Mode | Behavior |
+    |------|---------|
+    | **Automatic** | Every message in the channel creates or updates a conversation in Loop. |
+    | **Mention only** | Only messages that @mention your Loop bot are routed into the queue. |
+    | **Manual** | Your team decides which messages to pull into Loop explicitly. |
+
+    See [Slack setup](channels/slack) for installation and channel configuration.
+  </Tab>
+</Tabs>
+
+## Channel summary
+
+| Channel | Status | What it does |
+|---------|--------|-------------|
+| Email | Available | Full inbound/outbound email with managed reply routing |
+| Web chat | Available | Embeddable widget for your website or app |
+| Slack | Available | Internal escalation threads and customer-facing shared channels |
+| Voice | Planned | Inbound and outbound voice calls |
+| SMS | Planned | Two-way SMS messaging |
+| WhatsApp | Planned | WhatsApp Business messaging |
+
+<Warning>
+  Voice, SMS, and WhatsApp are listed in the settings interface but are not yet connected to live providers. Configuring them now will not route any messages.
+</Warning>
+
+## Related
+
+<CardGroup cols={3}>
+  <Card title="Email" icon="envelope" href="channels/email">
+    Set up your email channel connection.
+  </Card>
+  <Card title="Web chat" icon="comment-dots" href="channels/web-chat">
+    Add the Loop widget to your site.
+  </Card>
+  <Card title="Slack" icon="slack" href="channels/slack">
+    Connect Slack for escalation and customer channels.
+  </Card>
+</CardGroup>

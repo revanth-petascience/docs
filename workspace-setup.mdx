@@ -1,0 +1,73 @@
+---
+title: "Configure your Loop workspace: teams, roles, channels"
+description: "Configure your workspace identity, invite members, create teams for queue routing, connect channels, and verify setup health from the Settings overview."
+---
+
+Before your team starts working in Loop, a few configuration steps will make sure conversations are routed correctly and everyone has the right access. This guide covers the full workspace setup flow, from naming your workspace to checking that every section is healthy.
+
+<Note>
+  Only admins can access and change workspace settings. Members can use the queue and work on conversations, but they cannot modify workspace configuration, invite users, or manage channels.
+</Note>
+
+<Steps>
+  <Step title="Set your workspace identity">
+    Go to **Settings → General**.
+
+    Set your **workspace name** — this appears in the interface and in outbound email headers. Choose a name that matches how your team refers to the support operation (for example, "Acme Support" or "Acme Customer Success").
+
+    Set your **timezone**. Loop uses this for timestamps throughout the interface and for any time-based automation rules. Choose the timezone where most of your team operates, or the timezone your SLA commitments are measured in.
+  </Step>
+
+  <Step title="Invite members">
+    Go to **Settings → Users & access**.
+
+    Click **Invite member** and enter the person's email address. Loop sends them an invitation link. They can sign in and access the queue as soon as they accept it.
+
+    Loop has two roles:
+
+    | Role | What they can do |
+    |------|-----------------|
+    | **Admin** | Full access to workspace settings, channels, users, teams, and the queue |
+    | **Member** | Access to the queue and conversation threads only |
+
+    Assign the **Admin** role to team leads or support managers who need to manage settings. Assign **Member** to everyone else on the support team.
+  </Step>
+
+  <Step title="Create teams">
+    Go to **Settings → Teams**.
+
+    Click **New team** and give it a name (for example, "Tier 1" or "Enterprise Support"). Each team has a **queue key** — a short identifier used when routing conversations to that team. The queue key is set when you create the team and cannot be changed later, so choose something short and descriptive.
+
+    Once the team exists, add members to it. A user can belong to more than one team.
+
+    <Tip>
+      Teams are the primary routing unit in Loop. When you assign a conversation to a team, it becomes visible to all members of that team in their queue view. Structure your teams to match how your support tiers or product areas are divided.
+    </Tip>
+  </Step>
+
+  <Step title="Configure your channels">
+    Go to **Settings → Channels** to connect the inbound channels your customers use to reach you. Loop supports three channel types:
+
+    <CardGroup cols={3}>
+      <Card title="Email" icon="envelope" href="channels/email">
+        Set your sender identity and start receiving inbound email.
+      </Card>
+      <Card title="Web chat" icon="comment" href="channels/web-chat">
+        Embed a chat widget on your website with a single script tag.
+      </Card>
+      <Card title="Slack" icon="slack" href="channels/slack">
+        Connect Slack for internal escalations or customer-facing Slack channels.
+      </Card>
+    </CardGroup>
+
+    You do not need to connect all three at once. Start with the channel your customers use most, and add the others when you are ready.
+  </Step>
+
+  <Step title="Check the overview">
+    Go to **Settings → Overview**.
+
+    The overview page shows a health status for each section of your workspace setup: general settings, users, teams, and channels. If a section is incomplete or misconfigured, it will appear here with a prompt to fix it.
+
+    Use this page to confirm that your workspace is fully set up before you start directing customer traffic to Loop.
+  </Step>
+</Steps>

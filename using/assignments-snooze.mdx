@@ -1,0 +1,119 @@
+---
+title: "Assign, snooze, and prioritize conversations in Loop"
+description: "How to assign conversations to teammates or teams, set waiting-on state, change status, snooze for follow-up, and manage priority in Loop."
+---
+
+Good queue hygiene means every conversation has a clear owner and a clear next action. Loop gives you four levers to keep things moving: assignment (who is responsible), status (where the conversation stands), waiting-on (who needs to act next), and snooze (when to revisit it). All four are accessible from the thread toolbar without leaving the conversation.
+
+## Assigning to a person
+
+Assigning a conversation to a teammate makes it clear who is responsible for the next action. The assigned operator's name appears in the thread header and in the queue.
+
+<Steps>
+  <Step title="Open the conversation">
+    Select the conversation from the queue. The thread panel opens on the right.
+  </Step>
+  <Step title="Click Assignment in the thread toolbar">
+    In the toolbar above the thread, click **Assignment**. A dropdown appears listing all active teammates on your workspace.
+  </Step>
+  <Step title="Select a teammate">
+    Click a name to assign the conversation to that person. The assignment updates immediately. The button label changes to the teammate's name.
+  </Step>
+</Steps>
+
+<Note>
+  You can also click **Assigned to you** to assign the conversation to yourself directly without opening the dropdown. Admins and team leads can assign to any teammate; regular operators can assign to themselves.
+</Note>
+
+To remove an assignment, open the assignment dropdown and click **Unassign**. The conversation returns to the general queue with no owner.
+
+## Assigning to a team
+
+When a conversation needs to be handled by a specific functional team — for example, your billing team or your platform engineering team — assign it to a team queue rather than an individual.
+
+<Steps>
+  <Step title="Click Assignment in the thread toolbar">
+    Open the assignment dropdown as described above.
+  </Step>
+  <Step title="Select a team from the Teams section">
+    The dropdown shows teams below the individual members list. Click the team name to route the conversation to that team's queue.
+  </Step>
+</Steps>
+
+Team-assigned conversations appear in the queue for every member of that team. Once a specific person picks it up, you can assign it to them directly to make ownership explicit.
+
+## Setting waiting-on
+
+The **waiting-on** value tells your team — and the queue — who needs to take the next action. It works alongside status to give you a more precise picture of where each conversation stands.
+
+| Value | Meaning |
+|-------|---------|
+| Customer | You are waiting for the customer to reply, test something, or provide more information |
+| Internal | You are waiting on a teammate, another team, or an internal process |
+| Third party | You are waiting on an external vendor, partner, or service provider |
+| None | No specific waiting-on context; use this for conversations that are actively being worked |
+
+Set or change the waiting-on value from the **Status** menu in the thread toolbar. It appears alongside the status when you open the menu.
+
+<Info>
+  In the queue, conversations waiting on an **internal** party show a blue dot on the waiting-on badge — a quick visual reminder that the hold-up is on your side.
+</Info>
+
+## Changing status
+
+Status reflects where a conversation is in its lifecycle. You change it from the status button in the thread toolbar.
+
+<Tabs>
+  <Tab title="Open">
+    The conversation needs action from your team. This is the default state when a new message arrives. Set a conversation back to open when you have something to do on it — after a customer replies, after an internal dependency clears, or when you reopen a closed ticket.
+  </Tab>
+  <Tab title="Pending">
+    You have responded or taken action and are now waiting on something before you need to act again. When you set pending, also set a waiting-on value so the queue shows who you are waiting on. Pending conversations stay visible in the queue but are clearly marked.
+  </Tab>
+  <Tab title="Closed">
+    The issue is resolved. Closing removes the conversation from the active queue view. If the customer replies to a closed conversation, Loop reopens it automatically and surfaces it in the queue.
+  </Tab>
+</Tabs>
+
+A common workflow: reply to the customer → set status to **pending**, waiting on **customer** → when the customer replies, the conversation becomes open again and your unread badge fires.
+
+## Snoozing
+
+Snoozing hides a conversation from the queue until a time you choose. Use it for conversations where you don't need to take action right now but also do not want to close — for example, following up if a customer goes quiet, or circling back after a vendor is supposed to respond.
+
+<Steps>
+  <Step title="Click Snooze in the thread toolbar">
+    Click the **Snooze** button. A dropdown appears with preset options.
+  </Step>
+  <Step title="Choose a preset or set a custom time">
+    Presets include **Later today**, **Tomorrow morning**, **Next business day**, and **One week from now**. Each preset picks a sensible time of day automatically. To set a specific date and time, click **Custom** and use the date-time picker.
+  </Step>
+  <Step title="Confirm">
+    Once you select a preset or submit a custom time, the conversation disappears from the queue immediately. The snooze button in the thread header updates to show the wake time, for example: **Until Dec 14, 9:00 AM**.
+  </Step>
+</Steps>
+
+When the snooze time arrives, the conversation reappears in the queue automatically with its status, priority, and assignment intact. You do not need to manually unsnooze it.
+
+<Tip>
+  You can unsnooze a conversation early by clicking the **Snooze** button while it shows a wake time, then selecting **Resume now** from the dropdown.
+</Tip>
+
+<Warning>
+  Snoozed conversations are completely hidden from the queue until the wake time. If a snoozed conversation is urgent, unsnooze it manually so it reappears and your team can act on it.
+</Warning>
+
+## Changing priority
+
+Priority helps your team sort and triage the queue. Set it from the thread toolbar alongside status and assignment.
+
+| Priority | Color in queue | When to use |
+|----------|----------------|-------------|
+| Urgent | Rose / red | Production down, data loss, or critical blockers with immediate impact |
+| High | Rose / red | Significant issues needing same-day attention |
+| Normal | Gray | Standard requests with no special urgency |
+| Low | Emerald / green | Non-blocking questions, minor issues, or feature requests |
+
+<Note>
+  Urgent and high share the same rose color in the queue so they both stand out visually. Read the label text to distinguish between them.
+</Note>

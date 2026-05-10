@@ -1,0 +1,67 @@
+---
+title: "How Loop tracks contacts and customer account records"
+description: "Contacts are individual customers. Accounts are the companies they belong to. Learn how Loop links people and organizations to conversations."
+---
+
+Loop tracks two types of customer records: contacts and accounts. A *contact* is an individual person — a specific customer who sends you messages. An *account* is the company or organization that contact belongs to. Together, these records give your team the customer context they need to handle a conversation without asking the customer to repeat themselves.
+
+## Contacts
+
+A contact represents one person. Each contact record stores:
+
+| Field | Description |
+|-------|-------------|
+| **Name** | The contact's full name. |
+| **Email** | Their email address. Used to match inbound email to existing contact records. |
+| **Phone** | Optional phone number. |
+| **Title** | Optional job title. |
+| **Account** | The account this contact belongs to, if any. |
+| **External ref** | An identifier from an external system, such as your CRM. Used for syncing records. |
+
+Every conversation has a *primary contact* — the person the conversation is with. When a customer emails you, Loop looks up or creates a contact record based on the sender's email address and links it to the conversation automatically.
+
+### Customer timeline
+
+When you open a conversation, you can switch to the customer timeline view to see all past conversations with that contact across every channel. This gives your team full history without leaving the conversation surface — no need to search separately or open a different tool.
+
+<Tip>
+  The customer timeline is especially useful when a customer references a previous issue. You can see what happened in earlier conversations, who handled them, and how they were resolved — all in context.
+</Tip>
+
+## Accounts
+
+An account represents a company or organization. Account records store:
+
+| Field | Description |
+|-------|-------------|
+| **Name** | The company name. |
+| **Domain** | The company's web domain (e.g., `acme.com`). |
+| **Tier** | A free-text tier label you define — for example, `enterprise` or `growth`. Useful for prioritization. |
+| **Owner** | The Loop team member responsible for this account. |
+| **Open conversations** | A live count of how many open conversations are linked to contacts at this account. |
+| **External ref** | An identifier from an external CRM or billing system for syncing. |
+
+Conversations are linked to an account through their primary contact. If a contact belongs to an account, that account name appears in the queue row alongside the contact name.
+
+### Accounts and Slack routing
+
+If you support customers over Slack, you can link a Slack shared channel to an account record. When messages arrive in that channel, Loop routes them into the queue as conversations associated with the account. This makes Slack-native customer relationships first-class in Loop rather than a separate workflow.
+
+  <Info>
+    Slack shared channel routing is configured through the account record and your Slack channel connection settings. See [Slack setup](channels/slack) for details.
+  </Info>
+
+## Syncing with external systems
+
+Both contacts and accounts support an `externalRef` field. You can populate this field with an identifier from your CRM, billing platform, or any other system of record. Loop does not currently enforce sync behavior automatically, but storing the external reference on each record makes it straightforward to build integrations or match records when importing data.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Conversations" icon="message" href="concepts/conversations">
+    How conversations link to contacts, accounts, and the event timeline.
+  </Card>
+  <Card title="Slack" icon="slack" href="channels/slack">
+    How to link an account to a Slack shared channel for customer routing.
+  </Card>
+</CardGroup>

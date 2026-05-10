@@ -1,0 +1,128 @@
+---
+title: "Frequently asked questions about Loop and its features"
+description: "Quick answers to the most common questions about Loop's channels, conversation statuses, roles, settings, and day-to-day workflows."
+---
+
+Loop is designed to be straightforward, but there are a few concepts — statuses, waiting-on states, roles, and channel setup — that come up often. The questions below cover the most common things teams ask when they're getting started or running into something unexpected.
+
+<AccordionGroup>
+  <Accordion title="What channels does Loop support?">
+    Loop currently supports three channels:
+
+    - **Email** — fully operational. Verify your sender domain in **Settings → Channels → Email** and Loop handles inbound reply routing automatically.
+    - **Web chat** — fully operational. Embed the Loop widget on your site with a `<script>` tag, and conversations appear in your queue instantly.
+    - **Slack** — fully operational for internal escalation channels and customer shared channels linked to accounts.
+
+    <Note>
+      Voice, SMS, and WhatsApp are on the roadmap but are not yet available.
+    </Note>
+  </Accordion>
+
+  <Accordion title="How do I invite a teammate?">
+    Go to **Settings → Users & access** and click **Invite member**. Enter your teammate's email address and choose their role — **admin** or **member** — then send the invitation. They'll receive an email with a link to join your workspace.
+
+    <Tip>
+      Only admins can invite new members. If you don't see the **Settings** option, ask your workspace admin to send the invite.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="What's the difference between open, pending, and closed?">
+    Every conversation in Loop has one of three statuses:
+
+    - **Open** — the conversation needs action from your team. It appears in the active queue.
+    - **Pending** — the conversation is waiting on someone (the customer, an internal team, or a third party) before it can progress. It stays visible but signals that no immediate action is needed from you.
+    - **Closed** — the conversation is resolved. It leaves the active queue and moves to the closed view.
+
+    You can change the status at any time from the thread.
+  </Accordion>
+
+  <Accordion title="What does 'waiting on' mean?">
+    The **Waiting on** field tells your team who needs to act before this conversation can move forward. The options are:
+
+    - **Customer** — you're waiting for the customer to respond or provide information.
+    - **Internal** — you're waiting on someone inside your organization.
+    - **Third party** — you're waiting on an external party such as a vendor or partner.
+    - **None** — no one in particular; the conversation is active and needs attention.
+
+    Setting this field correctly helps your team prioritize and keeps the queue free of noise.
+  </Accordion>
+
+  <Accordion title="How do I snooze a conversation?">
+    Click the snooze button in the conversation thread and pick a future date and time for the conversation to reappear. Loop hides the conversation from your queue immediately and automatically returns it at the scheduled time.
+
+    Snoozed conversations are not deleted or closed — they come back as open when the snooze expires, ready for follow-up.
+  </Accordion>
+
+  <Accordion title="Why can't I see Settings?">
+    Settings are only available to workspace **admins**. If you have a **member** role, you can access the queue and conversation threads but cannot view or change workspace settings.
+
+    Ask your workspace admin to upgrade your role to admin if you need settings access.
+  </Accordion>
+
+  <Accordion title="How does email verification work?">
+    Loop needs to verify that you own the domain you want to send from. Here's how it works:
+
+    <Steps>
+      <Step title="Open email settings">
+        Go to **Settings → Channels → Email** and enter your sender address.
+      </Step>
+      <Step title="Copy the DNS records">
+        After saving your sender address, Loop displays the exact DNS records you need to add — typically SPF, DKIM, and return-path entries.
+      </Step>
+      <Step title="Add the records at your registrar">
+        Log in to your domain registrar (such as Cloudflare, GoDaddy, or Namecheap) and add each record exactly as shown.
+      </Step>
+      <Step title="Check verification">
+        Return to **Settings → Channels → Email** and click **Check verification**. DNS changes can take up to 48 hours to propagate globally.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="How do I add the web chat widget to my site?">
+    <Steps>
+      <Step title="Copy the install snippet">
+        Go to **Settings → Channels → Web chat** and copy the install snippet.
+      </Step>
+      <Step title="Paste it into your site">
+        Add the snippet before the closing `</body>` tag on every page where you want the widget to appear.
+      </Step>
+      <Step title="Identify logged-in users (optional)">
+        To associate web chat conversations with known users, call `window.LoopWidget?.identify()` with the user's details after they sign in.
+      </Step>
+    </Steps>
+
+    <Tip>
+      If the widget doesn't appear, check that your site's origin is in the allowed domains list in **Settings → Channels → Web chat**.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Can multiple agents work on conversations at the same time?">
+    Yes. Loop syncs in real time across all operators using WebSockets. When one agent replies, changes a status, or updates the waiting-on field, every other agent sees the update immediately — no page refresh needed.
+
+    This means your whole team can work the queue simultaneously without stepping on each other.
+  </Accordion>
+
+  <Accordion title="How do attachments work?">
+    You can attach files by pasting them directly into the compose area or by clicking the paperclip icon. Images and PDFs show an inline preview in the thread.
+
+    <Warning>
+      Attachments are auth-gated. Anyone who tries to download a file must be signed in to Loop. If a link is shared externally, the recipient will be prompted to sign in before the download starts.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="What are teams used for?">
+    Teams are routing groups. Each team has a **queue key** that identifies it for conversation routing. When a conversation is assigned to a team, it routes to that team's queue, making it visible to the right group of agents.
+
+    You can create and manage teams in **Settings → Teams**. Teams are useful for separating support tiers, regions, or product areas.
+  </Accordion>
+
+  <Accordion title="How does Slack escalation work?">
+    From any conversation thread, click **Escalate to Slack**. Loop creates a new thread in your configured internal escalation channel and posts a summary of the conversation.
+
+    Replies in that Slack thread sync back into Loop as internal notes, so the full context stays in one place. You can configure the escalation channel in **Settings → Channels → Slack**.
+
+    <Note>
+      Slack escalation uses internal channels for your team. You can also link customer-facing Slack shared channels to accounts for direct customer communication.
+    </Note>
+  </Accordion>
+</AccordionGroup>

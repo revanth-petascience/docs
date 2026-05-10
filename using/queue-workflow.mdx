@@ -1,0 +1,112 @@
+---
+title: "How to navigate and triage your Loop support queue"
+description: "Learn how to navigate, filter, and prioritize conversations in the Loop queue — including keyboard shortcuts, status meanings, and priority color coding."
+---
+
+The Loop queue is your starting point every shift. It shows every open and pending conversation assigned to your workspace in a single scrollable list, ordered by activity. From the queue you can scan for urgent work, filter by customer or subject, and open a thread — all without leaving the keyboard.
+
+## Navigating the queue
+
+You can move through queue rows with your mouse or entirely from the keyboard.
+
+<Tip>
+  Press `J` to move down to the next conversation and `K` to move up. These shortcuts are shown in the queue header as **J ↑  K ↓** so you never have to remember them. Once a row is selected, press `Enter` to open the thread.
+</Tip>
+
+<Steps>
+  <Step title="Open Loop and land in the queue">
+    The queue panel sits on the left side of the main app shell. It loads automatically when you sign in and stays mounted while you work — you don't need to navigate away from a thread to get back to it.
+  </Step>
+  <Step title="Use J and K to move between rows">
+    Press `J` to select the next conversation down, or `K` to select the one above. The selected row highlights with a blue left border. The thread panel on the right updates immediately to show the selected conversation.
+  </Step>
+  <Step title="Click any row to open it">
+    If you prefer the mouse, click anywhere on a queue row to open that conversation in the thread panel. The row highlights to show your selection.
+  </Step>
+</Steps>
+
+## Understanding queue rows
+
+Each row in the queue surfaces the information you need to triage without opening the thread.
+
+<AccordionGroup>
+  <Accordion title="Subject">
+    The conversation subject — typically the email subject line or the first message from the customer. It truncates to two lines; hover to see the full text in a tooltip.
+  </Accordion>
+  <Accordion title="Contact and account">
+    The primary contact name and their account name appear below the subject, separated by a dot. For example: **Dana Lee · Acme Corp**. If no contact or account is linked, this line is hidden.
+  </Accordion>
+  <Accordion title="Latest preview">
+    A short excerpt from the most recent message in the conversation. This gives you a quick read on what the customer last said or what your team last replied, without opening the thread.
+  </Accordion>
+  <Accordion title="Status">
+    Shows whether the conversation is **open**, **pending**, or **closed**. Hover the status badge to see the full label. See [Status meanings](#status-meanings) below.
+  </Accordion>
+  <Accordion title="Waiting on">
+    Shows who the ball is in the court of: **customer**, **internal**, **third party**, or **none**. A blue dot marks conversations waiting on an internal teammate, making them easy to spot when you're doing a sweep.
+  </Accordion>
+  <Accordion title="Priority">
+    Displayed as text with a color cue. See [Priority colors](#priority-colors) below.
+  </Accordion>
+  <Accordion title="Unread badge">
+    A blue pill badge in the top-right of the row shows the unread message count. Rows with no unread messages show no badge. Use this to spot conversations where the customer has replied and is waiting for a response.
+  </Accordion>
+  <Accordion title="Time">
+    The timestamp of the most recent message, shown in the top-right corner next to the unread badge. This helps you spot conversations that have been waiting the longest.
+  </Accordion>
+</AccordionGroup>
+
+## Filtering the queue
+
+The search bar in the queue header filters the list in real time. It matches against the conversation subject, the latest message preview, the contact name, and the account name.
+
+<Steps>
+  <Step title="Click the search bar or start typing">
+    The search bar is in the queue header with the placeholder text **Filter queue, subjects, previews...**. Click it or press `/` to focus it.
+  </Step>
+  <Step title="Type your filter term">
+    As you type, the queue instantly narrows to conversations that match your term anywhere in the subject, preview, contact name, or account name. There is no need to press Enter.
+  </Step>
+  <Step title="Clear the filter">
+    Delete your search text to restore the full queue, or press `Escape` to clear the field and return focus to the queue.
+  </Step>
+</Steps>
+
+<Note>
+  The queue header also shows an **open** count and a **pending** count so you can see your backlog breakdown at a glance, even when no filter is applied.
+</Note>
+
+## Status meanings
+
+Every conversation is in one of three statuses.
+
+<Tabs>
+  <Tab title="Open">
+    The conversation needs action from your team. Open conversations are the primary target for new replies. When a customer writes in, their conversation becomes open automatically.
+  </Tab>
+  <Tab title="Pending">
+    The conversation is waiting on something before your team needs to act. You set a **waiting on** value when you mark something pending — for example, pending on the customer while you wait for them to test a fix, or pending on a third party while you wait for a vendor response.
+  </Tab>
+  <Tab title="Closed">
+    The conversation is resolved and no longer needs attention. Closed conversations do not appear in the main queue. If a customer replies to a closed conversation, it reopens automatically.
+  </Tab>
+</Tabs>
+
+## Priority colors
+
+The priority label on each queue row is colored to help you spot the most critical conversations at a glance.
+
+| Priority | Color | When to use |
+|----------|-------|-------------|
+| Urgent | Rose / red | Production outages, data loss, or critical blockers with immediate business impact |
+| High | Rose / red | Significant issues or escalations that need same-day attention |
+| Normal | Gray | Standard support requests with no special urgency |
+| Low | Emerald / green | Non-blocking questions, feature requests, or low-impact issues |
+
+<Info>
+  Urgent and high share the same rose color tone so they stand out equally against the rest of the queue. You can tell them apart by reading the label text.
+</Info>
+
+## Opening the next conversation after resolving one
+
+After you close or snooze a conversation, Loop keeps your position in the queue. Press `J` to move to the next row and `Enter` to open it — or click the next row directly. This lets you work through the queue without reaching for the mouse between each conversation.

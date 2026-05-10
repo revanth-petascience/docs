@@ -1,0 +1,67 @@
+---
+title: "How the Loop shared support queue works and updates"
+description: "The queue is your team's shared workspace in Loop. Learn how conversations surface, how search works, and how to move through the queue efficiently."
+---
+
+The queue is the central surface in Loop. When you open the app, the queue panel on the left shows every active conversation your team is handling — open and pending, sorted by the time of the latest message. Everything your team needs to prioritize, assign, and respond to lives here. The queue is shared: all your teammates see the same conversations in real time, so there is no per-agent inbox and no hidden backlog.
+
+## What appears in the queue
+
+The queue shows all conversations that are currently **open** or **pending** and not snoozed. The header displays a live count of how many conversations are open and how many are pending, so you can read the health of your queue at a glance.
+
+Conversations are ordered by the time of the most recent message — the freshest activity floats to the top.
+
+<Info>
+  Snoozed conversations are hidden from the queue until their snooze time expires. When the timer fires, the conversation reappears at its natural position based on message activity. This keeps the queue clean without losing track of work in progress.
+</Info>
+
+## Real-time updates
+
+The queue updates in real time as your teammates work. When a colleague replies to a conversation, changes its status, or snoozes it, your queue reflects the change immediately — no refresh required. This is what makes the shared queue model work: everyone is always looking at the same state.
+
+<Note>
+  If the queue fails to sync, a warning banner appears at the top of the queue panel with a **Retry** button. This can happen during a brief network interruption and resolves automatically in most cases.
+</Note>
+
+## Search and filter
+
+A search bar at the top of the queue lets you filter conversations by subject, latest message preview, contact name, or account name. Typing narrows the list in real time. You can use this to jump directly to a specific customer or topic without scrolling.
+
+<Tip>
+  Search works across the subject line, the latest message preview, the primary contact's name, and the associated account's name all at once. You don't need to select a field — just type what you're looking for.
+</Tip>
+
+## Keyboard navigation
+
+Loop is designed for keyboard-first operation. In the queue, two shortcuts let you move between conversations without touching the mouse:
+
+| Key | Action |
+|-----|--------|
+| `J` | Move down to the next conversation |
+| `K` | Move up to the previous conversation |
+
+The selected conversation is highlighted with a blue indicator on the left edge of the row. Press `J` or `K` to step through the list and open each conversation in the thread panel on the right.
+
+## Reading a queue row
+
+Each row in the queue shows the information you need to decide what to work on next:
+
+- **Subject** — the conversation title
+- **Contact and account** — the customer's name and their organization, shown together beneath the subject
+- **Latest preview** — a short excerpt of the most recent message
+- **Time** — when the latest message arrived
+- **Unread badge** — a count of messages your team hasn't read, shown when unread count is greater than zero
+- **Status** — open or pending
+- **Waiting on** — who the conversation is blocked on (customer, internal, third party, or none)
+- **Priority** — urgent, high, normal, or low; urgent and high appear in red, low in green
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Queue workflow" icon="list-check" href="using/queue-workflow">
+    Step-by-step guidance for working through your queue efficiently each day.
+  </Card>
+  <Card title="Conversations" icon="message" href="concepts/conversations">
+    The full conversation model: status, priority, snooze, and the event timeline.
+  </Card>
+</CardGroup>

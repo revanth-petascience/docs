@@ -1,0 +1,137 @@
+---
+title: "Invite workspace members and set up Loop routing teams"
+description: "Invite operators to your workspace, assign roles, and organize them into teams that own queue routing and conversation assignment."
+---
+
+Members are the operators and admins who work inside your Loop workspace. Teams group members together so conversations can be routed and assigned at the team level. You manage both from the **Settings** panel — members under **Users & access**, and teams under **Teams**.
+
+<Note>
+  Only admins can invite members, manage roles, create teams, and change team membership. Leads can view and edit teams but cannot invite or remove members.
+</Note>
+
+## Inviting members
+
+Go to **Settings → Users & access** to see everyone currently in your workspace and to send new invitations.
+
+<Steps>
+  <Step title="Open Users & access">
+    Navigate to **Settings → Users & access**. You will see a list of all current members with their role and status.
+  </Step>
+  <Step title="Invite by email">
+    Click **Invite member** and enter the person's email address. Select the role they should have, then send the invitation.
+  </Step>
+  <Step title="Wait for sign-in">
+    The invited person receives an email with a sign-in link. Their entry in the member list shows **Invited** until they complete sign-in, at which point their status changes to **Active**.
+  </Step>
+</Steps>
+
+### Member statuses
+
+<AccordionGroup>
+  <Accordion title="Active">
+    The member has signed in and can access the workspace. They appear in assignment dropdowns and team membership lists.
+  </Accordion>
+  <Accordion title="Invited">
+    An invitation has been sent but the member has not yet signed in. Invited members do not consume an active seat and cannot access conversations.
+  </Accordion>
+  <Accordion title="Disabled">
+    The member's access has been revoked. Disabled members cannot sign in or view the workspace. Their past activity and conversation history is preserved.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Member roles
+
+Loop has three roles: **Admin**, **Lead**, and **Agent**. Each role controls which parts of Settings a member can access and which actions they can take.
+
+<CardGroup cols={3}>
+  <Card title="Admin" icon="shield-check">
+    Full control over the workspace. Admins can manage members, teams, channels, accounts, and all workspace settings.
+  </Card>
+  <Card title="Lead" icon="users">
+    Queue leadership without full admin access. Leads can access Settings, manage teams, and lead queue operations — but cannot invite members, change roles, or configure channels or accounts.
+  </Card>
+  <Card title="Agent" icon="headset">
+    Operator-level access. Agents work conversations in the queue but have no access to workspace Settings.
+  </Card>
+</CardGroup>
+
+### Permission reference
+
+| Permission | Admin | Lead | Agent |
+|---|---|---|---|
+| Access Settings | Yes | Yes | No |
+| Manage workspace settings | Yes | No | No |
+| Invite and disable members | Yes | No | No |
+| Manage teams | Yes | Yes | No |
+| Configure channels | Yes | No | No |
+| Manage accounts | Yes | No | No |
+| Manage files settings | Yes | No | No |
+| Work conversations in the queue | Yes | Yes | Yes |
+
+<Tip>
+  Assign the **Lead** role to senior operators who need to adjust team membership or routing without being able to change channel or billing settings.
+</Tip>
+
+---
+
+## Creating teams
+
+Teams define routing groups. When a conversation is assigned to a team, it is surfaced in that team's queue view for any of its members to pick up. Each team has a **queue key** — a short identifier used internally to route conversations to the right team.
+
+Go to **Settings → Teams** to create and manage teams.
+
+<Steps>
+  <Step title="Open Teams settings">
+    Navigate to **Settings → Teams**. Existing teams are listed with their queue key and current member count.
+  </Step>
+  <Step title="Create a new team">
+    Click **New team** and fill in two fields:
+
+    - **Name** — a human-readable label displayed throughout Loop (for example, `Tier 1`, `Enterprise`, `Platform`).
+    - **Queue key** — a short, lowercase identifier used for routing (for example, `tier1`, `enterprise`, `platform`). The queue key must be unique across your workspace and cannot be changed once the team has received routed conversations.
+  </Step>
+  <Step title="Add initial members">
+    Optionally select members to add during creation. You can also add members later from the team detail panel.
+  </Step>
+  <Step title="Save the team">
+    Click **Create**. The team appears in the list and is immediately available for conversation assignment and routing.
+  </Step>
+</Steps>
+
+<Info>
+  The **queue key** is how Loop internally identifies which team a conversation belongs to. Use concise, stable keys — changing a queue key later requires updating any routing rules that reference it.
+</Info>
+
+### Example team structure
+
+A common starting structure for technical B2B support looks like this:
+
+| Team name | Queue key | Purpose |
+|---|---|---|
+| Tier 1 | `tier1` | First response and triage |
+| Tier 2 | `tier2` | Escalated technical issues |
+| Enterprise | `enterprise` | Dedicated enterprise accounts |
+
+---
+
+## Assigning members to teams
+
+You can add or remove members from a team at any time from the team detail panel in **Settings → Teams**.
+
+<Steps>
+  <Step title="Select a team">
+    Navigate to **Settings → Teams** and click the team you want to edit.
+  </Step>
+  <Step title="Toggle membership">
+    The member list shows all active workspace members. Toggle the checkbox next to a member's name to add or remove them from the team.
+  </Step>
+  <Step title="Save changes">
+    Click **Save** to apply the membership changes. Updated routing takes effect immediately — conversations assigned to the team will be visible to the updated member set.
+  </Step>
+</Steps>
+
+<Note>
+  A member can belong to multiple teams. Removing a member from a team does not affect conversations that were already assigned to that member — it only changes which team queue those conversations appear in.
+</Note>

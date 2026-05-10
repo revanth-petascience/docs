@@ -1,0 +1,150 @@
+---
+title: "Troubleshooting Loop: email, Slack, queue, and more"
+description: "Step-by-step fixes for the most common problems in Loop, including email verification, web chat, Slack setup, queue visibility, and attachment access."
+---
+
+Most issues in Loop come down to a small set of root causes: DNS propagation delays, channel configuration, role permissions, or conversation state. Work through the relevant section below to diagnose and fix the problem. If you're still stuck after following the steps, contact support with a description of what you tried.
+
+<AccordionGroup>
+  <Accordion title="Email verification is stuck as 'Pending'">
+    DNS changes don't take effect instantly — propagation can take anywhere from a few minutes to 48 hours depending on your registrar and TTL settings.
+
+    <Steps>
+      <Step title="Check whether your records have propagated">
+        Use a public DNS checker (such as [dnschecker.org](https://dnschecker.org)) to look up the TXT, DKIM, and SPF records for your domain. Confirm each record matches exactly what Loop showed you.
+      </Step>
+      <Step title="Wait and retry">
+        If the records look correct but verification is still pending, wait up to 48 hours and then click **Check verification** again in **Settings → Channels → Email**.
+      </Step>
+      <Step title="Verify the records are exact">
+        If verification fails after 48 hours, go back to **Settings → Channels → Email** and compare the records Loop expects with what you entered at your registrar. A single character difference — a missing underscore, an extra space, a wrong value — will cause verification to fail.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Do not modify or delete the DNS records after adding them. Removing a record after verification passes will cause outbound email to fail.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Inbound email replies aren't routing back to the conversation">
+    Loop routes inbound replies using a reply token embedded in the `Reply-To` header of every outbound email. If replies aren't arriving in the right conversation, one of the following is usually the cause.
+
+    <Steps>
+      <Step title="Confirm your DNS records are verified">
+        Go to **Settings → Channels → Email** and check that your DKIM and SPF records show as verified. Unverified records can cause inbound routing to fail.
+      </Step>
+      <Step title="Check your email client's reply behaviour">
+        Make sure your email client (or any integration sending on your behalf) is not overriding the `Reply-To` header. Loop depends on that header to match replies to the correct conversation. If `Reply-To` is stripped or replaced, replies land as new conversations instead.
+      </Step>
+      <Step title="Confirm you haven't changed the reply address">
+        The reply address Loop injects is unique per conversation. Manually editing it or forwarding from a different address breaks the routing chain.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Web chat widget isn't loading on my site">
+    If the widget doesn't appear or fails to initialize, work through these checks in order.
+
+    <Steps>
+      <Step title="Check the allowed origins list">
+        Go to **Settings → Channels → Web chat** and confirm your site's domain is in the allowed origins list. Requests from unlisted origins are blocked.
+      </Step>
+      <Step title="Verify the script tag placement">
+        The install snippet must appear before the closing `</body>` tag. If it's in the `<head>` or inside a module bundler that defers loading, the widget may not initialize correctly.
+      </Step>
+      <Step title="Check for CSP errors">
+        Open your browser's developer tools and look at the **Console** tab for Content Security Policy (CSP) errors. If your site has a strict CSP, you may need to add Loop's script domain to the `script-src` and `connect-src` directives.
+      </Step>
+    </Steps>
+
+    <Tip>
+      After making changes, do a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows) to bypass your browser cache.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Slack test message failed">
+    A failed Slack test message usually means the Loop Slack app isn't fully configured for the target channel.
+
+    <Steps>
+      <Step title="Confirm the Loop app is installed">
+        Go to your Slack workspace's **Apps** section and verify the Loop app is listed. If it isn't, re-run the OAuth install from **Settings → Channels → Slack**.
+      </Step>
+      <Step title="Invite the bot to the channel">
+        The Loop bot must be a member of the escalation channel. In Slack, open the channel, type `/invite @Loop` (or your app's bot name), and confirm.
+      </Step>
+      <Step title="Verify the channel ID">
+        Go to **Settings → Channels → Slack** and confirm the channel ID is correct. You can find a channel's ID in Slack by right-clicking the channel name and selecting **Copy link** — the ID is the string starting with `C` at the end of the URL.
+      </Step>
+      <Step title="Re-validate">
+        After correcting any of the above, click **Re-validate** in **Settings → Channels → Slack** and send a test message again.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="I can't see Settings">
+    The **Settings** section is only accessible to workspace **admins**. Members can access the queue and conversation threads but not workspace settings.
+
+    Ask your workspace admin to change your role:
+
+    <Steps>
+      <Step title="Admin opens member settings">
+        The admin goes to **Settings → Users & access** and finds your name in the list.
+      </Step>
+      <Step title="Admin changes your role">
+        The admin clicks your name and changes your role from **Member** to **Admin**, then saves.
+      </Step>
+      <Step title="Refresh your session">
+        After your role is updated, refresh the page. **Settings** will now appear in the navigation.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Conversations aren't appearing in the queue">
+    If the queue looks empty or a conversation you expect to see isn't there, check the following.
+
+    <Steps>
+      <Step title="Check for snoozed conversations">
+        Snoozed conversations are hidden from the queue until their snooze time expires. If a conversation was recently snoozed by you or a teammate, it won't appear until the scheduled time. You can view snoozed conversations in the **Snoozed** view.
+      </Step>
+      <Step title="Clear any active search or filter">
+        If a search term or filter is active in the queue, it may be hiding conversations that don't match. Clear the search field and remove any active filters.
+      </Step>
+      <Step title="Check that the channel is configured and active">
+        Go to **Settings → Channels** and confirm that the relevant channel (email, web chat, or Slack) is configured and shows as active. Conversations from an inactive or misconfigured channel may not route to the queue.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="A conversation is stuck in 'Pending'">
+    Pending means the conversation is waiting on someone before it needs action from your team. It's not a broken state — it's intentional. If a conversation has been pending longer than expected, it likely means the waiting-on condition wasn't updated.
+
+    <Steps>
+      <Step title="Review what the conversation is waiting on">
+        Open the conversation and check the **Waiting on** field. If the condition has been resolved (the customer replied, the internal team responded, the third party came back), update the field to reflect the current situation.
+      </Step>
+      <Step title="Change the status if action is needed">
+        If the conversation now needs action from your team, change the status to **Open**. This moves it back into the active queue.
+      </Step>
+      <Step title="Close it if it's resolved">
+        If the issue has been resolved, change the status to **Closed**. The conversation will leave the active queue.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Attachments won't download">
+    Loop requires you to be signed in to download attachments. This applies to all files — images, PDFs, and other file types.
+
+    <Steps>
+      <Step title="Check your session">
+        If you were recently signed out automatically (for example, after a session timeout), you may see an attachment link but be unable to download it. Sign back in to Loop and try again.
+      </Step>
+      <Step title="Open the attachment from within Loop">
+        Navigate to the conversation containing the attachment and click the download link from inside the Loop interface. Links opened directly in a new tab without an active session will be blocked.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Attachment links shared externally cannot be downloaded by anyone who is not signed in to your Loop workspace. This is intentional — attachments are always auth-gated for security.
+    </Warning>
+  </Accordion>
+</AccordionGroup>

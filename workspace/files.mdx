@@ -1,0 +1,64 @@
+---
+title: "File attachments in Loop: upload, preview, download"
+description: "Attach files to customer messages, agent replies, and internal notes. Downloads are auth-gated and images and PDFs render inline in the thread view."
+---
+
+Loop supports file attachments in customer messages, agent replies, and internal notes. Both customers and operators can attach files — images, documents, logs, screenshots, or any other file type — directly in the compose area. Attached files are stored securely and downloads require an active Loop session, so customer data never leaks through unauthenticated links.
+
+You can review the current attachment posture for your workspace at **Settings → Files**.
+
+---
+
+## Attaching files
+
+Operators can attach files when composing a reply or writing an internal note. Customers can attach files when submitting messages through any connected channel that supports attachments (email, web chat).
+
+To attach a file as an operator:
+
+- **Paste** an image directly into the compose area from your clipboard.
+- **Click the paperclip icon** in the compose toolbar to open a file picker and select one or more files.
+
+Multiple files can be attached to a single message or note. Each attachment is uploaded immediately when selected — you will see an upload indicator before the message is sent.
+
+<Tip>
+  Pasting a screenshot directly into the compose area is the fastest way to share visual context with a customer or a teammate in a note.
+</Tip>
+
+---
+
+## Downloading attachments
+
+To download an attachment, click the file name or thumbnail in the conversation thread. Loop generates a short-lived, authenticated download URL on demand and initiates the download.
+
+<Note>
+  You must be signed in to your Loop workspace to download attachments. Download URLs are generated per-request and expire quickly — they cannot be shared with unauthenticated users or bookmarked. This is intentional: it keeps customer files private even if a URL is accidentally copied and shared.
+</Note>
+
+The **Settings → Files** page shows the current posture for your workspace. When auth-gated downloads are live, the status reads **Auth-gated downloads are live**.
+
+---
+
+## Supported formats
+
+Loop accepts any file type for upload. There are no restrictions on MIME type or extension at the upload stage.
+
+**Inline preview** is supported for:
+
+- **Images** — PNG, JPEG, GIF, WebP, and SVG files render as inline thumbnails in the thread view. Click to expand.
+- **PDFs** — PDF attachments show an inline preview panel in the thread without requiring a separate download.
+
+All other file types (ZIP archives, log files, spreadsheets, binaries, and so on) are available as download links. They do not render inline.
+
+<Info>
+  Inline preview is rendered directly in the Loop thread view for images and PDFs. No third-party preview service is used — previews are served from the same auth-gated storage layer as downloads.
+</Info>
+
+---
+
+## File size and storage
+
+Loop stores all attachments securely. Files are deduplicated and verified at upload time to ensure integrity.
+
+<Note>
+  There is no file size limit displayed in the current settings UI. If your team regularly attaches large files (for example, full log bundles or video recordings), contact support to confirm the limits for your workspace plan.
+</Note>

@@ -1,0 +1,88 @@
+---
+title: "Real-time team collaboration and live sync in Loop"
+description: "How Loop keeps multiple operators in sync — live queue updates, optimistic UI, shared conversation views, Slack escalation sync, and @mentions in notes."
+---
+
+Loop is built for teams where more than one operator works the queue at the same time. Every change — a reply sent, a conversation closed, a snooze set — propagates to everyone in real time. You never need to refresh to see what a teammate just did, and you never wait on a server round-trip to see your own actions take effect.
+
+## Live queue updates
+
+The queue updates in real time for everyone on your team. When a teammate opens a conversation, replies to a customer, changes a status, or closes a ticket, your queue reflects that change within seconds — without you doing anything.
+
+This means:
+
+- **Unread counts** tick up automatically when a new customer message arrives on any open conversation.
+- **Status changes** your teammate makes (open → closed, open → pending) appear on the queue row immediately.
+- **Assignment changes** show up on the row so you can see at a glance who picked something up.
+- **New conversations** from inbound messages appear at the top of the queue as they arrive.
+
+<Info>
+  The queue header shows a **Syncing queue…** indicator briefly when Loop is pulling down the latest state. During normal operation this is invisible. If the sync fails, a retry banner appears in the queue header.
+</Info>
+
+## Optimistic UI
+
+When you take an action — sending a reply, adding a note, changing a status, snoozing — Loop applies the change to your local view instantly before the server confirms it. This is called an optimistic update.
+
+What this means in practice:
+
+- Your reply appears in the thread the moment you press `Cmd+Enter`.
+- A status change you make appears on the queue row and in the thread header immediately.
+- A snooze you set makes the conversation disappear from the queue right away.
+
+If the server rejects the action (for example, due to a network error), Loop rolls back the optimistic change and shows an error. In the vast majority of cases, the server confirms the action and the optimistic state becomes the real state.
+
+<Tip>
+  Because actions apply instantly, your queue feels local — no spinners, no waiting. You can move through conversations at the speed of your keyboard.
+</Tip>
+
+## Multiple operators in the same conversation
+
+Any number of operators can have the same conversation open at the same time. Loop does not lock conversations. When a teammate updates a conversation you have open — sends a reply, adds a note, changes the priority — the thread panel updates for you automatically.
+
+This means:
+
+- You always see the latest messages and notes, even if a teammate posted them while you were reading.
+- Status and assignment changes a teammate makes appear in the thread header in real time.
+- You will not accidentally reply to something already resolved — the closed status is visible as soon as the teammate sets it.
+
+<Note>
+  There is no collision prevention or typing indicator in v0. If two operators both send a reply at nearly the same time, both replies will be posted. Coordinate via internal notes or assignment to avoid this on active conversations.
+</Note>
+
+## Slack escalation
+
+When you escalate a conversation to Slack, Loop opens a dedicated thread in the Slack channel you choose. From that point, your teammates can reply in Slack — and every Slack reply syncs back to Loop automatically as an internal note on the conversation.
+
+<Steps>
+  <Step title="Escalate from the thread toolbar">
+    Click **Escalate** (or the Slack icon) in the thread toolbar. Select the Slack channel to post to. Optionally add an opener note that will appear as the first message in the Slack thread.
+  </Step>
+  <Step title="Your team replies in Slack">
+    Teammates who see the Slack thread can reply directly in Slack. They do not need to be Loop operators. Their replies arrive in Loop as internal notes with a violet Slack badge.
+  </Step>
+  <Step title="Continue in Loop">
+    From the thread panel, you can also post directly into the escalation Slack thread using the note compose box when the escalation is active. This keeps the conversation in Loop without requiring teammates to switch tools.
+  </Step>
+</Steps>
+
+<Info>
+  Slack escalation notes appear with a violet tint in the thread — distinct from regular internal notes (amber) and customer messages. The author label identifies who posted in Slack.
+</Info>
+
+## @mentions in notes
+
+When you write an internal note, you can @mention a specific teammate to pull them into the conversation. Type `@` followed by any part of their name and select them from the list that appears.
+
+Mentioned teammates receive a notification that they were tagged. Their name is recorded on the note so anyone reading the thread knows who was looped in.
+
+Use @mentions to:
+
+- Ask a teammate to take over a conversation.
+- Flag something for a senior operator or team lead.
+- Pull in someone from engineering or CS who is not monitoring the queue.
+- Document that a specific person was involved in the resolution.
+
+<Tip>
+  @mentions work in both regular internal notes and in notes posted into a Slack escalation thread. If you are posting into a Slack escalation, the mention routes through the Slack thread and back to Loop, so the teammate sees it wherever they are working.
+</Tip>

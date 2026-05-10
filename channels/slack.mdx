@@ -1,0 +1,90 @@
+---
+title: "Connect Slack to Loop for escalations and customer channels"
+description: "Use Slack for internal team escalation, or link shared Slack channels to customer accounts for direct customer-facing support — all from one Loop workspace."
+---
+
+Loop's Slack integration has two distinct modes. **Internal escalation** lets your operators escalate any conversation to a Slack thread, where teammates can collaborate — and any replies posted in Slack sync back to Loop automatically. **Customer Slack channels** link a shared Slack channel to a specific account, so customers can open and continue support conversations directly in Slack.
+
+Both modes use the same Slack app installation. You set up internal escalation first, then link individual customer channels as needed.
+
+<Note>
+  Internal escalation and customer Slack channels are separate features. Setting up internal escalation does not automatically expose any Slack channels to customers, and customer channel support does not require internal escalation to be configured first.
+</Note>
+
+## Set up internal escalation
+
+<Steps>
+  <Step title="Open the Slack settings page">
+    Go to **Settings → Channels → Slack**.
+  </Step>
+
+  <Step title="Install the Loop Slack app">
+    Click **Connect Slack**. You will be redirected to Slack's OAuth authorization flow. Sign in to the Slack workspace your team uses and approve the requested permissions.
+
+    After authorizing, Loop redirects you back to the settings page and displays the connected workspace name.
+  </Step>
+
+  <Step title="Set the default escalation channel">
+    In the **Default escalation channel** field, enter the name of the Slack channel where Loop should post escalation threads. This is typically a private internal channel such as `#support-escalations`.
+
+    You can set a **display name** for this Slack connection to distinguish it inside Loop if you ever add additional connections.
+  </Step>
+
+  <Step title="Validate the connection">
+    Click **Send test message**. Loop posts a test message to your default escalation channel. Confirm in Slack that the message arrived.
+
+    | Connection state | Meaning |
+    |---|---|
+    | `connected` | The Slack app is authorized and the channel is reachable. |
+    | `needs_attention` | The connection exists but has a configuration issue to resolve. |
+    | `disconnected` | The Slack app is no longer authorized or has been removed. |
+
+    | Validation status | Meaning |
+    |---|---|
+    | `not_started` | No validation has been run yet. |
+    | `failed` | The test message could not be delivered. |
+    | `passed` | The test message was delivered successfully. |
+  </Step>
+
+  <Step title="Escalate conversations from the thread view">
+    Once the connection is validated, operators can escalate any open conversation to Slack directly from the thread view. Loop creates a thread in your default escalation channel containing the conversation context. Replies posted in that Slack thread sync back to Loop and appear in the conversation timeline.
+  </Step>
+</Steps>
+
+## Link customer Slack channels
+
+Customer Slack channels let a specific account's team members open and continue support conversations in a shared Slack channel. Intake is managed per channel so you control how much traffic flows automatically into Loop.
+
+<Warning>
+  Customer Slack channels require the Loop Slack app to be installed in your workspace (see above) and a shared channel to exist between your Slack workspace and the customer's Slack workspace. Confirm the shared channel is active before linking it in Loop.
+</Warning>
+
+<Steps>
+  <Step title="Find the account">
+    Go to **Settings → Accounts** and open the account you want to link a Slack channel to.
+  </Step>
+
+  <Step title="Link a Slack channel to the account">
+    In the account's Slack section, select or enter the shared Slack channel you want to link. Loop will associate that channel with this account so conversations from it are attributed correctly.
+  </Step>
+
+  <Step title="Choose an intake mode">
+    Set how Loop ingests messages from the channel:
+
+    <Tabs>
+      <Tab title="Automatic">
+        Every message posted in the channel creates or continues a conversation in Loop. Use this for high-volume accounts where all Slack messages are support-related.
+      </Tab>
+      <Tab title="Mention only">
+        Only messages that @mention the Loop bot create or continue a conversation. Other messages in the channel are ignored. Use this for accounts where the channel carries general conversation alongside support requests.
+      </Tab>
+      <Tab title="Manual">
+        No messages are ingested automatically. Operators must manually pull messages into Loop when needed. Use this for accounts where Slack is low-volume or intake should be fully operator-controlled.
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Validate the channel connection">
+    After saving, click **Send test message** for the customer channel. Confirm the message appears in the shared Slack channel. The validation status follows the same `not_started → passed / failed` pattern as internal escalation.
+  </Step>
+</Steps>

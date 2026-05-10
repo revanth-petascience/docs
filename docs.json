@@ -1,0 +1,74 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Loop",
+  "theme": "luma",
+  "colors": {
+    "primary": "#3b82f6",
+    "light": "#eff6ff",
+    "dark": "#1e3a5f"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/ndsamanta/Loop-Codebase"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "workspace-setup"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/conversations",
+              "concepts/queue",
+              "concepts/channels",
+              "concepts/contacts-accounts"
+            ]
+          },
+          {
+            "group": "Channels",
+            "pages": [
+              "channels/email",
+              "channels/web-chat",
+              "channels/slack"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "pages": [
+              "workspace/members-teams",
+              "workspace/accounts",
+              "workspace/files"
+            ]
+          },
+          {
+            "group": "Using Loop",
+            "pages": [
+              "using/queue-workflow",
+              "using/threads-notes",
+              "using/assignments-snooze",
+              "using/realtime-collaboration"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/faq",
+              "help/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

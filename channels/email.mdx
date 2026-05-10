@@ -1,0 +1,63 @@
+---
+title: "Set up your Loop email channel and verify your domain"
+description: "Connect a verified sender identity so Loop can send outbound email on your behalf and automatically route inbound replies back into your queue."
+---
+
+Email is Loop's primary async support channel. You configure a sender identity — the name and address your customers see in their inbox — and Loop handles the rest: DNS-based domain verification, outbound routing through its managed mail provider, and inbound reply routing using a reply token embedded in every message. Once your sender is verified, all inbound replies land directly in your queue alongside conversations from every other channel.
+
+## Set up an email connection
+
+<Steps>
+  <Step title="Open the email settings page">
+    Go to **Settings → Channels → Email**. If you have no connections yet, you will see an empty state with an option to add one.
+  </Step>
+
+  <Step title="Enter your sender identity">
+    Fill in the following fields:
+
+    - **Display name** — the label for this connection inside Loop (for example, "Support Inbox").
+    - **Sender name** — the name your customers see in the "From" field (for example, "Acme Support").
+    - **Sender address** — the email address you want to send from (for example, `support@acme.com`). This must be an address on a domain you control.
+  </Step>
+
+  <Step title="Add the DNS records Loop provides">
+    After you save your sender address, Loop displays a set of DNS records you must add to your domain registrar. These records allow Loop to send authenticated email on your behalf.
+
+    Copy each record exactly as shown and add it to your domain's DNS settings. The records typically include SPF, DKIM, and return-path entries. Propagation usually takes a few minutes, but can take up to 48 hours depending on your registrar.
+
+    <Note>
+      Loop manages the underlying mail provider (Postmark) on your behalf. You do not need a Postmark account. You only need to add the DNS records Loop shows you.
+    </Note>
+  </Step>
+
+  <Step title="Check verification status">
+    Once you have added the DNS records, return to **Settings → Channels → Email** and click **Check verification**. Loop will query your domain and update the status.
+
+    | Status | Meaning |
+    |---|---|
+    | `not_started` | No verification check has been run yet. |
+    | `pending` | Records were found but have not fully propagated. |
+    | `failed` | Loop could not find the required records. |
+    | `ready` | Domain is verified and the sender is active. |
+
+    <Warning>
+      If verification shows `failed`, double-check that you copied the DNS records exactly — including record type, host/name, and value. Some registrars add your domain automatically to the host field; remove the duplicate if so. Wait a few minutes and click **Check verification** again.
+    </Warning>
+  </Step>
+
+  <Step title="Confirm your connection is active">
+    When the status reaches `ready`, your email connection is live. Loop displays the **inbound address** for this connection — a Loop-managed address your customers do not need to know about. It is embedded as the reply-to address in every outgoing message, so replies route back into the correct conversation automatically. You do not configure this address.
+
+    <Tip>
+      If you have more than one email connection, Loop lets you designate one as the **default for outbound**. The default is used whenever Loop sends an outbound message that is not already tied to a specific connection.
+    </Tip>
+  </Step>
+</Steps>
+
+## How inbound replies work
+
+When a customer replies to a message sent from Loop, their reply goes to the Loop-managed inbound address — not your sender address. Loop extracts the reply token from that address to match the reply to the correct conversation and operator. You do not need to forward mail or configure any routing rules yourself.
+
+## Multiple email connections
+
+You can add more than one email connection — for example, one per product line or region. Each connection has its own sender identity and inbound address. Mark one connection as the default to control which sender Loop uses for new outbound messages when no specific connection has been selected.

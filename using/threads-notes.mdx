@@ -1,0 +1,117 @@
+---
+title: "Replying to customers and adding internal notes in Loop"
+description: "How to read a thread, write public replies to customers, add internal notes with @mentions, attach files, and use the customer timeline tab in Loop."
+---
+
+The thread panel is where you do the actual work on a conversation. It sits to the right of the queue and shows every message and internal note in chronological order. From here you can write a reply to the customer, leave a note for your team, attach files, and check the customer's full history across all their conversations.
+
+## Reading a thread
+
+When you open a conversation, the thread loads with all messages and notes sorted oldest-to-newest, scrolled to the bottom so you see the most recent activity first.
+
+Each item in the thread is visually distinct by type:
+
+- **Customer messages** (inbound) — shown with a green tint. The author label reads the customer's name or "Customer" if no contact is linked.
+- **Agent replies** (outbound) — shown with a blue tint. The author label shows the operator's name.
+- **Internal notes** — shown with an amber tint. They are never sent to the customer.
+- **Slack notes** — shown with a violet tint. These are notes that arrived via a Slack escalation thread.
+
+The thread header shows the conversation subject, a channel badge (email, Slack, web chat), the current status, priority, and waiting-on value. Hover any of these to see the full label in a tooltip.
+
+## Writing a public reply
+
+A public reply is sent directly to the customer through the channel the conversation came in on (email, web chat, or Slack).
+
+<Steps>
+  <Step title="Make sure the compose box is in Reply mode">
+    At the bottom of the thread panel, check that the toggle reads **Reply**. If it shows **Note**, click **Reply** to switch back to reply mode.
+  </Step>
+  <Step title="Type your message">
+    Click the compose text area and type your reply. The text area grows as you type, up to a maximum height, then scrolls.
+  </Step>
+  <Step title="Send">
+    Press `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to send immediately. Alternatively, click the send button at the bottom right of the compose box.
+  </Step>
+</Steps>
+
+<Tip>
+  Press `Enter` with no modifier while focus is anywhere outside the compose box to jump the cursor into the compose box instantly. This keeps your hands on the keyboard as you work through the queue.
+</Tip>
+
+After you send, the message appears in the thread immediately as an optimistic update — you don't have to wait for a server round-trip to see it.
+
+## Writing an internal note
+
+Internal notes are visible only to your team. They never reach the customer. Use them to share context, ask a teammate a question, or document what you investigated.
+
+<Steps>
+  <Step title="Switch to Note mode">
+    Click the **Note** toggle at the top of the compose box. The compose area changes to an amber tint to remind you that what you type will not be sent to the customer.
+  </Step>
+  <Step title="Write your note">
+    Type your note in the compose area. To @mention a teammate, type `@` followed by their name. Loop will show a list of matching team members; select one to tag them. They will be notified that they were mentioned.
+  </Step>
+  <Step title="Send the note">
+    Press `Cmd+Enter` or `Ctrl+Enter` to post the note to the thread. Notes appear in the thread with an amber tint and are labeled **Internal note**.
+  </Step>
+</Steps>
+
+<Note>
+  Switching between Reply and Note mode preserves your draft text separately for each mode. If you switch to Note and back to Reply, your reply draft is still there.
+</Note>
+
+## Customer timeline tab
+
+The thread panel has two tabs: **Current thread** and **Customer timeline**.
+
+**Current thread** shows only the messages and notes for the open conversation. This is the default view.
+
+**Customer timeline** shows all conversations linked to the same contact across every channel — not just the one you currently have open. Each past conversation appears as a cluster with its channel badge, subject, and message previews. Use this view to understand the customer's full history before you respond: check if they've reported this issue before, see what was resolved previously, or spot patterns across their interactions.
+
+<Steps>
+  <Step title="Click Customer timeline">
+    Click the **Customer timeline** tab near the top of the thread panel. Loop loads all related conversations for this contact.
+  </Step>
+  <Step title="Browse past conversations">
+    Scroll through the clusters. Each cluster shows the channel, subject, and a preview of messages and notes from that conversation.
+  </Step>
+  <Step title="Return to the active thread">
+    Click the **Current thread** tab to go back to the active conversation and compose your reply.
+  </Step>
+</Steps>
+
+## Delivery status
+
+Each outbound message shows a delivery status badge so you know whether your reply reached the customer.
+
+| Status | Meaning |
+|--------|---------|
+| Sending | The message is being transmitted to the channel provider |
+| Sent | The provider accepted the message |
+| Delivered | The provider confirmed delivery to the recipient |
+| Failed | The message could not be delivered — check the thread for error details |
+
+<Warning>
+  If a message shows **Failed**, the customer did not receive it. Check their email address or channel configuration, then resend or follow up through another method.
+</Warning>
+
+## Attaching files
+
+You can attach files to both public replies and internal notes.
+
+<Tabs>
+  <Tab title="Paste from clipboard">
+    Copy an image or file to your clipboard, click inside the compose area, and paste. Loop detects the file and starts uploading it immediately. The attachment appears as a draft chip below the compose box with an uploading indicator.
+  </Tab>
+  <Tab title="Click the paperclip">
+    Click the paperclip icon at the bottom of the compose box to open a file picker. Select one or more files. Loop uploads them in parallel and shows each as a draft chip.
+  </Tab>
+</Tabs>
+
+Once an attachment finishes uploading, its chip shows **Ready to send**. Attachments that are still uploading are not included in a send — wait until the chip shows ready, or remove the attachment and try again.
+
+After a message or note is sent, attached images render as inline thumbnails in the thread. PDFs show a preview tile you can click to open in a full-screen reader. Other file types show a download link.
+
+<Info>
+  Images and PDFs support inline preview inside Loop. For other file types, click the download icon to save the file locally.
+</Info>

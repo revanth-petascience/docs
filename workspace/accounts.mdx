@@ -1,0 +1,113 @@
+---
+title: "Create and manage customer accounts in Loop settings"
+description: "Create accounts to represent your customer companies, link contacts, track open conversations, and route Slack customer channels to the right account."
+---
+
+Accounts represent the companies and organizations your team supports. Every contact can be linked to an account, and every conversation tied to that contact inherits its account context. This gives your operators a unified view of a customer's history — open conversations, last interaction time, and which team member owns the relationship.
+
+You manage accounts from **Settings → Accounts**. Only admins can create, edit, and link accounts.
+
+---
+
+## What accounts are
+
+An account is a record for a customer company. It acts as the organizational container for contacts and conversations from that company. When a contact sends in a conversation, Loop associates it with the contact's account automatically — giving operators instant context about who they are talking to and how many open issues that company currently has.
+
+Accounts also serve as the anchor for Slack customer channel routing. When you link a Slack customer channel to an account, messages from that channel are routed into Loop as conversations under that account.
+
+---
+
+## Creating an account
+
+<Steps>
+  <Step title="Open Accounts settings">
+    Navigate to **Settings → Accounts** and click **New account**.
+  </Step>
+  <Step title="Enter account details">
+    Fill in the account fields:
+
+    - **Name** (required) — the company name as it will appear throughout Loop (for example, `Acme Corp`).
+    - **Domain** — the company's primary web domain (for example, `acme.com`). Loop uses this to match inbound email contacts to the account.
+    - **Tier** — a free-text label for your customer tier or segment (for example, `Enterprise`, `Growth`, `Starter`). Use whatever classification makes sense for your team.
+    - **Owner** — the workspace member responsible for this account. The owner appears in the account detail view and can be used to filter conversations.
+    - **External reference** — an identifier from an external system such as a CRM or billing platform. See [External reference](#external-reference) below.
+  </Step>
+  <Step title="Save the account">
+    Click **Create**. The account is added to your list and is immediately available for contact and conversation association.
+  </Step>
+</Steps>
+
+---
+
+## Linking Slack channels to accounts
+
+If your workspace uses Slack for customer communication, you can link a Slack customer channel to an account. Once linked, messages from that Slack channel are routed into Loop as conversations under the account — keeping everything in one place alongside your email and web chat threads.
+
+<Steps>
+  <Step title="Open the account in Settings">
+    Navigate to **Settings → Accounts** and find the account you want to configure. Click into it to open the account detail panel.
+  </Step>
+  <Step title="Link a Slack customer channel">
+    In the **Slack channels** section, click **Link channel**. A dropdown lists the Slack customer channels that have been added to your workspace's Slack integration. Select the channel that belongs to this customer.
+  </Step>
+  <Step title="Save and validate">
+    Click **Link**. Loop saves the association and sets the channel's validation status to **Pending validation**. Run validation to confirm the channel is receiving messages correctly.
+  </Step>
+</Steps>
+
+<Info>
+  To link a Slack channel to an account, you must first add the channel to your Slack integration under **Settings → Channels → Slack**. Channels that are already linked to another account do not appear in the dropdown.
+</Info>
+
+To remove a channel link, click **Unlink** next to the channel name. The channel returns to an unlinked state in your Slack integration and will no longer route messages to this account.
+
+---
+
+## Slack channel validation
+
+After linking a Slack channel, Loop validates that the integration is working correctly. The validation status tells you whether messages from that channel can successfully flow into Loop conversations.
+
+### Validation statuses
+
+<AccordionGroup>
+  <Accordion title="Pending validation">
+    The channel has been linked but Loop has not yet run a validation check. Trigger validation manually from the account detail panel to confirm the connection.
+  </Accordion>
+  <Accordion title="Connected (passed)">
+    Validation passed. The channel is active and messages from it will create or update conversations in Loop under this account.
+  </Accordion>
+  <Accordion title="Needs attention (failed)">
+    Validation failed. Loop could not confirm the channel connection. Check that the Loop bot is still a member of the Slack channel and that your Slack installation has not been revoked, then run validation again.
+  </Accordion>
+</AccordionGroup>
+
+### Channel states
+
+Beyond the validation status, each linked channel has a **state** that reflects its operational health:
+
+| State | Meaning |
+|---|---|
+| Active | The channel is live and routing messages normally. |
+| Paused | Message intake has been paused. Messages will not create new conversations until the channel is resumed. |
+| Error | An integration error has interrupted routing. Check your Slack installation health in **Settings → Channels → Slack**. |
+| Archived | The channel has been archived and is no longer routing messages. |
+
+<Warning>
+  A channel in the **Error** state will silently drop incoming Slack messages. Resolve the underlying Slack installation issue as soon as possible to avoid missing customer messages.
+</Warning>
+
+---
+
+## External reference
+
+The **External reference** field (`externalRef`) stores a unique identifier from an external system — typically a CRM record ID, a billing account ID, or a key from your internal data warehouse.
+
+Use external references to:
+
+- Link Loop account records to your CRM (for example, a Salesforce account ID).
+- Power integrations or webhooks that need to match Loop data back to an external system.
+- Maintain a stable identifier that survives account renames inside Loop.
+
+<Tip>
+  Keep external references consistent with the identifiers used in your CRM or billing system. If you use a CRM, store the CRM's primary key here so your integration layer can join records without ambiguity.
+</Tip>
